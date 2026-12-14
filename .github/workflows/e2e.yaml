@@ -930,7 +930,7 @@ jobs:
 
       - name: Download reviewed OpenShell SDK archive
         if: ${{ inputs.checkout_sha == '' || (inputs.jobs != 'native-runtime-qualification-producer' && inputs.jobs != 'llama-cpp-dgx-spark-qualification') || inputs.targets != '' }}
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -1610,7 +1610,7 @@ jobs:
           done
 
       - name: Download the reviewed native helper toolchain
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: native-podman-e2e-toolchain-amd64
           path: ${{ runner.temp }}/portable-podman-e2e-toolchain
@@ -1792,7 +1792,7 @@ jobs:
           }
 
       - name: Download the pinned native Podman toolchain
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: native-runtime-podman-toolchain-${{ matrix.case.architecture }}
           path: ${{ runner.temp }}/native-runtime-podman-toolchain
@@ -2988,7 +2988,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Download the exact case evidence cohort
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: native-runtime-qualification-evidence-${{ inputs.checkout_sha }}-*
           path: ${{ runner.temp }}/native-runtime-case-artifacts
@@ -3298,7 +3298,7 @@ jobs:
       # Configure NEMOCLAW_TRACE_DIR before workspace prep so every child
       # command writes raw traces under runner temp, never under upload roots.
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -3550,7 +3550,7 @@ jobs:
           persist-credentials: false
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -3875,7 +3875,7 @@ jobs:
       - *dockerhub-auth
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -3961,7 +3961,7 @@ jobs:
           persist-credentials: false
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -4249,7 +4249,7 @@ jobs:
       - *dockerhub-auth
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -4427,7 +4427,7 @@ jobs:
       - *dockerhub-auth
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -4677,7 +4677,7 @@ jobs:
             tools/e2e/openshell-dev-artifact.mts
 
       - name: Restore immutable OpenShell dev artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.openshell-dev-artifact.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-dev-artifact
@@ -4737,7 +4737,7 @@ jobs:
       # it after the trusted installer has consumed the verified OpenShell
       # assets and Docker credentials have been revoked.
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -5003,7 +5003,7 @@ jobs:
         run: .trusted-hermes-resolver/scripts/checks/resolve-managed-pr-base.sh
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -5519,7 +5519,7 @@ jobs:
           cache-directory: ${{ runner.temp }}/reviewed-npm-audit-cache
 
       - name: Download exact protected runtime build cache
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ env.NEMOCLAW_PROTECTED_MANAGED_IMAGE_BUILD_CACHE_ARTIFACT }}
           path: ${{ env.NEMOCLAW_PROTECTED_MANAGED_IMAGE_BUILD_CACHE }}
@@ -5603,7 +5603,7 @@ jobs:
           node tools/e2e/protected-openshell-workspace.mts verify > "$E2E_ARTIFACT_DIR/openshell-projection-initially-verified.json"
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -5898,7 +5898,7 @@ jobs:
         run: bash .github/actions/setup-v1-protoc/install.sh "${{ runner.os }}-${{ runner.arch }}"
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -6245,7 +6245,7 @@ jobs:
             -c ':'
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -6559,7 +6559,7 @@ jobs:
       - *dockerhub-auth
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -6866,7 +6866,7 @@ jobs:
           packages: expect
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -7019,7 +7019,7 @@ jobs:
       - *dockerhub-auth
 
       - name: Download reviewed OpenShell SDK archive
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.package-openshell-sdk.outputs.artifact_name }}
           path: ${{ runner.temp }}/openshell-sdk
@@ -7276,7 +7276,7 @@ jobs:
 
       - name: Download E2E progress artifacts
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: ${{ runner.temp }}/e2e-runtime-audit
           pattern: e2e-*
